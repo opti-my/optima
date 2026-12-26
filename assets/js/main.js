@@ -408,6 +408,11 @@
 
     const demoChatClient = new DemoChatClient();
 
+    // Shown when the chat gave no answer: names a person to write to, in the page's language.
+    const CHAT_CONTACT = document.documentElement.lang === 'en'
+      ? { none: 'Thank you for reaching out! We could not answer just now.', write: 'Write to us on Telegram: [@altaioptima](https://t.me/altaioptima)' }
+      : { none: 'Спасибо за обращение! Сейчас не получилось ответить.', write: 'Напишите нам в Telegram: [@altaioptima](https://t.me/altaioptima)' };
+
     function formatAiResponse(text) {
       if (!text) return '';
       let safe = text
@@ -634,7 +639,7 @@
         const typingEl = document.getElementById('chatTypingIndicator');
         if (typingEl) typingEl.remove();
 
-        const responseText = data.assistant_response || data.response || 'Спасибо за обращение! Запрос зафиксирован в CRM.';
+        const responseText = data.assistant_response || data.response || `${CHAT_CONTACT.none} ${CHAT_CONTACT.write}`;
         const formattedText = formatAiResponse(responseText);
 
         const aiTimeStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
@@ -655,7 +660,9 @@
         const lower = text.toLowerCase().trim();
         let fallbackReply = '';
 
-        if (lower.includes('третий день') || lower.includes('долго') || lower.includes('претензи') || lower.includes('издевательств')) {
+        if (document.documentElement.lang === 'en') {
+          fallbackReply = CHAT_CONTACT.none;
+        } else if (lower.includes('третий день') || lower.includes('долго') || lower.includes('претензи') || lower.includes('издевательств')) {
           fallbackReply = 'Искренне приношу извинения за задержку - понимаю ваше возмущение, ожидание действительно недопустимо. Давайте сразу исправим ситуацию: по какому заказу или вопросу ждёте информацию? Я найду данные прямо сейчас и всё решу.';
         } else if (lower.includes('дешевле') || lower.includes('скидк') || lower.includes('торг')) {
           fallbackReply = 'Понимаю ваше желание сэкономить - бюджет всегда важен. Но давайте сравним условия: мы закладываем полное сопровождение, прозрачные регламенты и отсутствие скрытых переплат. Подскажите, что именно предложили конкуренты? Посмотрим, в чём разница.';
@@ -671,7 +678,7 @@
         const aiMsg = {
           sender: 'ai',
           author: cfg.assistantName || 'Altai Optima',
-          text: fallbackReply,
+          text: formatAiResponse(`${fallbackReply}\n\n${CHAT_CONTACT.write}`),
           time: aiTimeStr
         };
         channelMessages[currentKey].push(aiMsg);

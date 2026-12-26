@@ -197,9 +197,10 @@ function altaiRefCode() {
       typing: 'печатает…',
       errWait: 'Сервер временно перегружен запросами. Пожалуйста, подождите минуту.',
       errServer: 'Ошибка связи с сервером',
-      defaultResponse: 'Спасибо за обращение! Ваш вопрос передан специалистам по внедрению.',
+      defaultResponse: 'Спасибо за обращение! Сейчас не получилось ответить. Напишите нам в Telegram: @altaioptima',
       notice: 'Уведомление',
-      defaultError: 'Не удалось получить ответ сервера. Проверьте соединение.'
+      defaultError: 'Не удалось получить ответ сервера. Проверьте соединение.',
+      contact: 'Напишите нам в Telegram: @altaioptima'
     },
     tr: {
       assistantName: 'ALTAI Optima',
@@ -224,9 +225,10 @@ function altaiRefCode() {
       typing: 'yazıyor…',
       errWait: 'Sunucu geçici olarak meşgul, lütfen bir dakika bekleyin.',
       errServer: 'Sunucu bağlantı hatası',
-      defaultResponse: 'İlginiz için teşekkürler! Talebiniz uzmanlarımıza iletildi.',
+      defaultResponse: 'İlginiz için teşekkürler! Şu anda yanıt veremedik. Bize Telegram\'dan yazın: @altaioptima',
       notice: 'Bildirim',
-      defaultError: 'Sunucudan yanıt alınamadı. Lütfen internet bağlantınızı kontrol edin.'
+      defaultError: 'Sunucudan yanıt alınamadı. Lütfen internet bağlantınızı kontrol edin.',
+      contact: 'Bize Telegram\'dan yazın: @altaioptima'
     },
     en: {
       assistantName: 'ALTAI Optima',
@@ -251,9 +253,10 @@ function altaiRefCode() {
       typing: 'typing…',
       errWait: 'Server is temporarily busy. Please wait a minute.',
       errServer: 'Server connection error',
-      defaultResponse: 'Thank you for reaching out! Your inquiry has been forwarded to our specialists.',
+      defaultResponse: 'Thank you for reaching out! We could not answer just now. Write to us on Telegram: @altaioptima',
       notice: 'Notice',
-      defaultError: 'Could not connect to the server. Please check your connection.'
+      defaultError: 'Could not connect to the server. Please check your connection.',
+      contact: 'Write to us on Telegram: @altaioptima'
     }
   };
 
@@ -317,6 +320,8 @@ function altaiRefCode() {
     safe = safe.replace(/\*(.*?)\*/g, '<em>$1</em>');
     // Inline code
     safe = safe.replace(/`([^`]+)`/g, '<code style="background: #f1f5f9; color: #0284c7; padding: 2px 5px; border-radius: 4px; font-family: monospace; font-size: 11px; border: 1px solid #e2e8f0;">$1</code>');
+
+    safe = safe.replace(/@altaioptima\b/g, '<a href="https://t.me/altaioptima" target="_blank" rel="noopener noreferrer" style="color: #0284c7; text-decoration: underline;">@altaioptima</a>');
 
     // Split lines for list / paragraph handling
     const lines = safe.split('\n');
@@ -901,7 +906,7 @@ function altaiRefCode() {
       const errTime = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
       messages.push({
         role: 'assistant',
-        text: `⚠️ *${T.notice}:* ${err.message || T.defaultError}`,
+        text: `⚠️ *${T.notice}:* ${err.message || T.defaultError}${err.message === T.errWait ? '' : '\n' + T.contact}`,
         time: errTime
       });
       saveState();

@@ -1441,7 +1441,7 @@ var dd=g>0?p[2]/(g/30):1e9;$('cP').textContent=dd<=1?'за 1 день':dd<=90?'�
 </footer>
 
 <script src="assets/js/altai-ref.js?v=20261124"></script>
-<script defer src="assets/js/vera-demo-chat.js?v=20261221"></script>
+<script defer src="assets/js/vera-demo-chat.js?v=20261226"></script>
 <script>
 (function(){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
@@ -1451,7 +1451,7 @@ var dd=g>0?p[2]/(g/30):1e9;$('cP').textContent=dd<=1?'за 1 день':dd<=90?'�
 /* живой чат с Верой (тот же тенант, что на текущем сайте) */
 window.addEventListener('load',function(){
   var el=document.getElementById('liveChat'),done=false;
-  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!done&&window.VeraDemoChat){done=true;VeraDemoChat.mount(el,{tenantId:'altai_optima'})}},{threshold:.2});
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!done&&window.VeraDemoChat){done=true;VeraDemoChat.mount(el,{tenantId:'altai_optima',fallback:'Сейчас не получилось ответить. Напишите нам в Telegram: [@altaioptima](https://t.me/altaioptima)'})}},{threshold:.2});
   io.observe(el);
 });
 

@@ -511,7 +511,8 @@ function altaiRefCode() {
 
   /**
    * Ready-made UI. Colors come from the tenant config (accent_color) via CSS variables:
-   * --vdc-accent. opts: { chat, suggestions: true }.
+   * --vdc-accent. opts: { chat, suggestions: true, fallback }. fallback = what the visitor reads when no answer came
+   * (an empty reply or a failed request); without it an empty reply stays empty.
    */
   VeraDemoChat.mount = async function (el, opts) {
     opts = opts || {};
@@ -559,6 +560,8 @@ function altaiRefCode() {
         add('note', formatText(said ? chat.text.handedOver : (d.assistant_response || '')));
         return;
       }
+      var said = String(d.assistant_response || '').trim();
+      if (!said && opts.fallback) { lastReplyEl = null; add('note', formatText(opts.fallback)); return; }
       lastReplyEl = add('ai', '<b class="vdc-who">' + escapeHtml(who) + '</b>' + formatText(d.assistant_response || ''));
     };
     chat.hooks.onTranscript = function (t) {
@@ -570,7 +573,10 @@ function altaiRefCode() {
       host.appendChild(d);
       box.scrollTop = box.scrollHeight;
     };
-    chat.hooks.onError = function (e) { add('ai vdc-error', escapeHtml(e.message || 'Ошибка')); };
+    chat.hooks.onError = function (e) {
+      if (opts.fallback && e.status !== 429) { add('note', formatText(opts.fallback)); return; }
+      add('ai vdc-error', escapeHtml(e.message || 'Ошибка'));
+    };
 
     add('ai', '<b class="vdc-who">' + escapeHtml(who) + '</b>' + formatText(cfg.welcome_message || ''));
 
