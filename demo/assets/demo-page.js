@@ -12,47 +12,52 @@
   var esc = VeraDemoChat.escapeHtml;
   var DEFAULT_AVATAR = BRAND + 'vera_avatar_v2.png';
   // Page texts. The language is ?lang=, else /demo/config `language` (the demo's main language): Russian demos get
-  // `ru`, every other language `en`. A core without `language` gives `ru`.
+  // `ru`, Turkish `tr`, Arabic `ar` (right to left), every other language `en`. A core without `language` gives `ru`.
+  // The AI employee is the demo's own (`employee` of /demo/config, #703; without it Vera): `{emp}`, the Russian case forms
+  // `{emp_gen|dat|acc|ins|pre}` and `{g:feminine|masculine}` are filled in by `setLang`. Never write a name in a text.
   var TEXT = {
     ru: {
+      noName: 'имя не указано', siteWidget: 'Виджет на сайте',
       integrations: [
         { title: 'Я на связи везде:', description: 'встречаю клиентов в WhatsApp, Telegram, MAX, на Авито, в VK и на сайте.' },
         { title: 'Я знаю ваш продукт до мелочей:', description: 'интегрируюсь с 1С, МойСклад и базами учета — проверяю наличие, свободные слоты, актуальные цены и считаю стоимость на лету.' },
-        { title: 'Я сама веду CRM:', description: 'мгновенно фиксирую контакты, историю общения и готовые сделки в Битрикс24, amoCRM или любой другой системе.' }
+        { title: 'Я {g:сама|сам} веду CRM:', description: 'мгновенно фиксирую контакты, историю общения и готовые сделки в Битрикс24, amoCRM или любой другой системе.' }
       ],
-      hero: 'Я уже изучила ваш бизнес и готова стать вашим лучшим сотрудником. Объединяю обаяние чуткого эксперта, острый ум и железную цифровую дисциплину. Держу в памяти историю каждого клиента, общаюсь по стандартам флагманского салона и уверенно довожу диалоги до реальных сделок в CRM.',
+      hero: 'Я уже {g:изучила|изучил} ваш бизнес и {g:готова|готов} стать вашим лучшим сотрудником. Объединяю обаяние чуткого эксперта, острый ум и железную цифровую дисциплину. Держу в памяти историю каждого клиента, общаюсь по стандартам флагманского салона и уверенно довожу диалоги до реальных сделок в CRM.',
       noTenant: 'Укажите демо в адресе: ?t=<id>',
       title: 'Демо ALTAI Optima + ', titleWhite: 'Демо: ',
       placeholder: 'Задайте любой вопрос по продукции, ценам или услугам...',
       sourceOf: function (name) { return 'компании ' + name; },
       noteRole: 'покупателя', role: 'консультант',
-      more: 'И это лишь малая часть моих навыков. Напишите мне в чат и давайте пообщаемся поближе. Готова пройти любой стресс-тест.',
-      disclaimer: function (source) { return 'Это демо-версия Веры на основе открытых материалов ' + source + '. Для точных ответов во всех сценариях нужна полноценная интеграция от '; },
-      disclaimerWhite: 'Это демо-версия Веры. Для точных ответов во всех сценариях нужна полноценная интеграция.',
-      hello: 'Добрый день!', myName: 'Меня зовут Вера',
+      more: 'И это лишь малая часть моих навыков. Напишите мне в чат и давайте пообщаемся поближе. {g:Готова|Готов} пройти любой стресс-тест.',
+      disclaimer: function (source) { return 'Это демо-версия {emp_gen} на основе открытых материалов ' + source + '. Для точных ответов во всех сценариях нужна полноценная интеграция от '; },
+      disclaimerWhite: 'Это демо-версия {emp_gen}. Для точных ответов во всех сценариях нужна полноценная интеграция.',
+      hello: 'Добрый день!', myName: 'Меня зовут {emp}',
       note: function (role) { return 'Напишите мне от лица ' + role + ' и проверьте мой профессионализм в деле'; },
-      vera: 'Вера', chatLabel: 'Чат с Верой',
+      vera: '{emp}', chatLabel: 'Чат с {emp_ins}',
       roleAt: function (role, name) { return role + ' ' + name; },
-      bossSub: 'режим руководителя', online: 'в сети', typing: 'печатает…', typingLabel: 'Вера печатает',
+      bossSub: 'режим руководителя', online: 'в сети', typing: 'печатает…', typingLabel: '{emp} печатает',
       resetTitle: 'Начать диалог сначала', resetLabel: 'Сбросить диалог', reset: 'Новый диалог',
       today: 'Сегодня', send: 'Отправить',
       voiceMessage: 'Голосовое сообщение', youSaid: function (t) { return 'Вы сказали: «' + t + '»'; },
       error: 'Извините, произошла временная ошибка связи. Пожалуйста, попробуйте еще раз.',
-      noAnswer: 'Вера не смогла ответить. Попробуйте ещё раз.',
+      noAnswer: '{emp} не {g:смогла|смог} ответить. Попробуйте ещё раз.',
       emptyReply: 'Спасибо за обращение! Менеджер свяжется с вами.',
-      handedOver: '🔔 Вера передала диалог менеджеру',
+      handedOver: '🔔 {emp} {g:передала|передал} диалог менеджеру',
       handedOverText: 'Клиент не получает автоответ, чат встаёт на паузу, а менеджеру в Telegram приходит карточка:',
       handedOverAfterReplyText: 'Чат встаёт на паузу, дальше отвечает менеджер. В Telegram ему приходит карточка:',
       handedOverHint: '💡 На демо-стенде чат не блокируется: можно продолжать.',
       escalation: '🔔 Симуляция эскалации менеджеру (Human-in-the-Loop)',
       escalationText: 'В боевом мессенджере диалог ставится на паузу, а в Telegram-бот команды отправляется карточка:',
-      escalationHint: '💡 На демо-стенде диалог не блокируется — вы можете продолжить общение с Верой.',
-      bossIntro: 'Вы — руководитель. Спросите Веру о сегодняшних клиентах, эскалациях или о том, что она знает.',
+      escalationHint: '💡 На демо-стенде диалог не блокируется — вы можете продолжить общение с {emp_ins}.',
+      bossIntro: 'Вы — руководитель. Спросите {emp_acc} о сегодняшних клиентах, эскалациях или о том, что {g:она|он} знает.',
       bossChips: ['Сколько клиентов сегодня писали?', 'О чём чаще всего спрашивали?', 'Были ли сегодня эскалации?'],
       bossPlaceholder: 'Спросите, сколько клиентов сегодня писали',
-      asClient: 'Пообщайтесь с Верой как клиент', asBoss: 'Пообщайтесь с Верой как её руководитель'
+      asClient: 'Пообщайтесь с {emp_ins} как клиент', asBoss: 'Пообщайтесь с {emp_ins} как {g:её|его} руководитель'
     },
     en: {
+      noName: 'name not given', siteWidget: 'Website widget',
+      card: { title: '🙋 Chat handed over to you', customer: '👤 Customer: ', channel: '📱 Channel: ', message: 'Customer’s message: ' },
       integrations: [
         { title: 'I am there on every channel:', description: 'I welcome customers on WhatsApp, Telegram, Instagram and your website.' },
         { title: 'I know your product inside out:', description: 'I connect to your stock and accounting systems to check availability and current prices and work out the cost on the spot.' },
@@ -65,37 +70,137 @@
       sourceOf: function (name) { return name; },
       noteRole: 'a customer', role: 'consultant',
       more: 'And that is only a small part of what I can do. Write to me in the chat and let us get to know each other. I am ready for any stress test.',
-      disclaimer: function (source) { return 'This is a demo of Vera based on public materials of ' + source + '. Precise answers in every scenario come with a full integration by '; },
-      disclaimerWhite: 'This is a demo of Vera. Precise answers in every scenario come with a full integration.',
-      hello: 'Hello!', myName: 'My name is Vera',
+      disclaimer: function (source) { return 'This is a demo of {emp} based on public materials of ' + source + '. Precise answers in every scenario come with a full integration by '; },
+      disclaimerWhite: 'This is a demo of {emp}. Precise answers in every scenario come with a full integration.',
+      hello: 'Hello!', myName: 'My name is {emp}',
       note: function (role) { return 'Write to me as ' + role + ' and put my skills to the test'; },
-      vera: 'Vera', chatLabel: 'Chat with Vera',
+      vera: '{emp}', chatLabel: 'Chat with {emp}',
       roleAt: function (role, name) { return role + ' at ' + name; },
-      bossSub: 'manager mode', online: 'online', typing: 'typing…', typingLabel: 'Vera is typing',
+      bossSub: 'manager mode', online: 'online', typing: 'typing…', typingLabel: '{emp} is typing',
       resetTitle: 'Start the chat again', resetLabel: 'Reset the chat', reset: 'New chat',
       today: 'Today', send: 'Send',
       voiceMessage: 'Voice message', youSaid: function (t) { return 'You said: “' + t + '”'; },
       error: 'Sorry, there was a temporary connection error. Please try again.',
-      noAnswer: 'Vera could not answer. Please try again.',
+      noAnswer: '{emp} could not answer. Please try again.',
       emptyReply: 'Thank you for your message! A manager will contact you.',
-      handedOver: '🔔 Vera handed the chat over to a manager',
+      handedOver: '🔔 {emp} handed the chat over to a manager',
       handedOverText: 'The customer gets no automatic reply, the chat is paused, and the manager receives this card in Telegram:',
       handedOverAfterReplyText: 'The chat is paused and the manager answers from here. They receive this card in Telegram:',
       handedOverHint: '💡 In this demo the chat stays open: you can keep writing.',
       escalation: '🔔 Simulated handover to a manager (Human-in-the-Loop)',
       escalationText: 'In a live messenger the chat is paused and the team’s Telegram bot receives this card:',
-      escalationHint: '💡 In this demo the chat stays open: you can keep talking to Vera.',
-      bossIntro: 'You are the manager. Ask Vera about today’s customers, handovers or what she knows.',
+      escalationHint: '💡 In this demo the chat stays open: you can keep talking to {emp}.',
+      bossIntro: 'You are the manager. Ask {emp} about today’s customers, handovers or what {g:she|he} knows.',
       bossChips: ['How many customers wrote today?', 'What did they ask about most?', 'Were there any handovers today?'],
       bossPlaceholder: 'Ask how many customers wrote today',
-      asClient: 'Talk to Vera as a customer', asBoss: 'Talk to Vera as her manager'
+      asClient: 'Talk to {emp} as a customer', asBoss: 'Talk to {emp} as {g:her|his} manager'
+    },
+    tr: {
+      noName: 'ad belirtilmedi', siteWidget: 'Web sitesi sohbeti',
+      card: { title: '🙋 Sohbet size devredildi', customer: '👤 Müşteri: ', channel: '📱 Kanal: ', message: 'Müşterinin mesajı: ' },
+      integrations: [
+        { title: 'Her kanalda çevrimiçiyim:', description: 'müşterileri WhatsApp, Telegram, Instagram ve web sitenizde karşılarım.' },
+        { title: 'Ürününüzü en ince ayrıntısına kadar bilirim:', description: 'stok ve muhasebe sistemlerinize bağlanır, stok durumunu ve güncel fiyatları kontrol eder, tutarı anında hesaplarım.' },
+        { title: 'CRM kayıtlarını kendim tutarım:', description: 'iletişim bilgilerini, yazışma geçmişini ve fırsatları Bitrix24, amoCRM veya kullandığınız başka bir sisteme kaydederim.' }
+      ],
+      hero: 'İşinizi şimdiden inceledim ve en iyi çalışanınız olmaya hazırım. Her müşteriyi hatırlar, özenle ve doğru yanıt verir, sohbetleri CRM sisteminizde gerçek satışlara dönüştürürüm.',
+      noTenant: 'Adrese demoyu ekleyin: ?t=<id>',
+      title: 'ALTAI Optima demosu + ', titleWhite: 'Demo: ',
+      placeholder: 'Ürünler, fiyatlar veya hizmetler hakkında soru sorun...',
+      sourceOf: function (name) { return name; },
+      noteRole: 'müşteri', role: 'danışman',
+      more: 'Bunlar becerilerimin yalnızca küçük bir kısmı. Sohbete yazın, daha yakından tanışalım. Her türlü teste hazırım.',
+      disclaimer: function (source) { return 'Bu, herkese açık bilgilere dayanan bir {emp} demosudur (' + source + '). Her durumda kesin yanıtlar için tam entegrasyon gerekir: '; },
+      disclaimerWhite: 'Bu bir {emp} demosudur. Her durumda kesin yanıtlar için tam entegrasyon gerekir.',
+      hello: 'Merhaba!', myName: 'Benim adım {emp}',
+      note: function (role) { return 'Bana bir ' + role + ' gibi yazın ve becerilerimi iş başında görün'; },
+      vera: '{emp}', chatLabel: '{emp} ile sohbet',
+      roleAt: function (role, name) { return name + ', ' + role; },
+      bossSub: 'yönetici modu', online: 'çevrimiçi', typing: 'yazıyor…', typingLabel: '{emp} yazıyor',
+      resetTitle: 'Sohbeti baştan başlat', resetLabel: 'Sohbeti sıfırla', reset: 'Yeni sohbet',
+      today: 'Bugün', send: 'Gönder',
+      voiceMessage: 'Sesli mesaj', youSaid: function (t) { return 'Söylediğiniz: “' + t + '”'; },
+      error: 'Üzgünüz, geçici bir bağlantı hatası oluştu. Lütfen tekrar deneyin.',
+      noAnswer: '{emp} yanıt veremedi. Lütfen tekrar deneyin.',
+      emptyReply: 'Mesajınız için teşekkürler! Bir yönetici sizinle iletişime geçecek.',
+      handedOver: '🔔 {emp} sohbeti bir yöneticiye devretti',
+      handedOverText: 'Müşteriye otomatik yanıt gitmez, sohbet duraklatılır ve yöneticiye Telegram üzerinden şu kart gelir:',
+      handedOverAfterReplyText: 'Sohbet duraklatılır, bundan sonra yönetici yanıtlar. Telegram üzerinden ona şu kart gelir:',
+      handedOverHint: '💡 Bu demoda sohbet açık kalır: yazmaya devam edebilirsiniz.',
+      escalation: '🔔 Yöneticiye devir simülasyonu (Human-in-the-Loop)',
+      escalationText: 'Gerçek bir mesajlaşma uygulamasında sohbet duraklatılır ve ekibin Telegram botuna şu kart gönderilir:',
+      escalationHint: '💡 Bu demoda sohbet açık kalır: {emp} ile yazışmaya devam edebilirsiniz.',
+      bossIntro: 'Siz yöneticisiniz. Bugünkü müşterileri, devredilen sohbetleri veya neler bildiğini {emp} ile konuşun.',
+      bossChips: ['Bugün kaç müşteri yazdı?', 'En çok ne soruldu?', 'Bugün yöneticiye devredilen sohbet oldu mu?'],
+      bossPlaceholder: 'Bugün kaç müşterinin yazdığını sorun',
+      asClient: '{emp} ile müşteri olarak yazışın', asBoss: '{emp} ile yöneticisi olarak yazışın'
+    },
+    ar: {
+      noName: 'الاسم غير مذكور', siteWidget: 'محادثة الموقع',
+      card: { title: '🙋 حُوّلت إليك محادثة', customer: '👤 العميل: ', channel: '📱 القناة: ', message: 'رسالة العميل: ' },
+      integrations: [
+        { title: 'أنا {g:حاضرة|حاضر} في كل القنوات:', description: 'أستقبل العملاء في WhatsApp وTelegram وInstagram وعلى موقعك.' },
+        { title: 'أعرف منتجك بأدق تفاصيله:', description: 'أتصل بأنظمة المخزون والمحاسبة لديك، وأتحقق من التوفر والأسعار الحالية وأحسب التكلفة فورًا.' },
+        { title: 'أتولى نظام CRM بنفسي:', description: 'أسجل جهات الاتصال وسجل المحادثات والصفقات في Bitrix24 أو amoCRM أو أي نظام آخر تستخدمه.' }
+      ],
+      hero: 'لقد درستُ عملك بالفعل وأنا {g:جاهزة|جاهز} لأكون أفضل موظفيك. أتذكر كل عميل، وأجيب بعناية ودقة، وأقود المحادثات إلى صفقات حقيقية في نظام CRM لديك.',
+      noTenant: 'أضف النسخة التجريبية إلى العنوان: ?t=<id>',
+      title: 'نسخة ALTAI Optima التجريبية + ', titleWhite: 'نسخة تجريبية: ',
+      placeholder: 'اسأل عن المنتجات أو الأسعار أو الخدمات...',
+      sourceOf: function (name) { return name; },
+      noteRole: 'عميل', role: '{g:مستشارة|مستشار}',
+      more: 'وهذا جزء صغير فقط من مهاراتي. اكتب لي في المحادثة ولنتعارف أكثر. أنا {g:جاهزة|جاهز} لأي اختبار.',
+      disclaimer: function (source) { return 'هذه نسخة تجريبية من {emp} مبنية على المواد المتاحة للعموم (' + source + '). للحصول على إجابات دقيقة في كل الحالات يلزم التكامل الكامل من '; },
+      disclaimerWhite: 'هذه نسخة تجريبية من {emp}. للحصول على إجابات دقيقة في كل الحالات يلزم التكامل الكامل.',
+      hello: 'مرحبًا!', myName: 'اسمي {emp}',
+      note: function (role) { return 'اكتب لي بصفتك ' + role + ' واختبر مهاراتي في العمل'; },
+      vera: '{emp}', chatLabel: 'محادثة مع {emp}',
+      roleAt: function (role, name) { return role + '، ' + name; },
+      bossSub: 'وضع المدير', online: '{g:متصلة|متصل}', typing: '{g:تكتب|يكتب}…', typingLabel: '{emp} {g:تكتب|يكتب}',
+      resetTitle: 'ابدأ المحادثة من جديد', resetLabel: 'إعادة ضبط المحادثة', reset: 'محادثة جديدة',
+      today: 'اليوم', send: 'إرسال',
+      voiceMessage: 'رسالة صوتية', youSaid: function (t) { return 'قلتَ: «' + t + '»'; },
+      error: 'عذرًا، حدث خطأ مؤقت في الاتصال. يُرجى المحاولة مرة أخرى.',
+      noAnswer: 'لم {g:تتمكن|يتمكن} {emp} من الرد. حاول مرة أخرى.',
+      emptyReply: 'شكرًا لرسالتك! سيتواصل معك أحد المديرين.',
+      handedOver: '🔔 {g:حوّلت|حوّل} {emp} المحادثة إلى مدير',
+      handedOverText: 'لا يتلقى العميل ردًا آليًا، وتتوقف المحادثة مؤقتًا، وتصل إلى المدير في Telegram هذه البطاقة:',
+      handedOverAfterReplyText: 'تتوقف المحادثة مؤقتًا ويتولى المدير الرد. وتصله في Telegram هذه البطاقة:',
+      handedOverHint: '💡 في هذه النسخة التجريبية تبقى المحادثة مفتوحة: يمكنك متابعة الكتابة.',
+      escalation: '🔔 محاكاة التحويل إلى مدير (Human-in-the-Loop)',
+      escalationText: 'في تطبيق المراسلة الفعلي تتوقف المحادثة مؤقتًا وتُرسل إلى بوت الفريق في Telegram هذه البطاقة:',
+      escalationHint: '💡 في هذه النسخة التجريبية تبقى المحادثة مفتوحة: يمكنك متابعة الحديث مع {emp}.',
+      bossIntro: 'أنت المدير. اسأل {emp} عن عملاء اليوم أو المحادثات المحوّلة أو {g:عمّا تعرفه|عمّا يعرفه}.',
+      bossChips: ['كم عميلًا كتب اليوم؟', 'ما أكثر ما سألوا عنه؟', 'هل حُوّلت محادثات اليوم؟'],
+      bossPlaceholder: 'اسأل كم عميلًا كتب اليوم',
+      asClient: 'تحدث مع {emp} كعميل', asBoss: 'تحدث مع {emp} كمدير'
     }
   };
   var T = TEXT.ru, LANG = 'ru';
+  var VERA = { persona_id: 'vera', gender: 'f', names: { ru: 'Вера', en: 'Vera', tr: 'Vera', ar: 'فيرا' },
+    name_forms: { nom: 'Вера', gen: 'Веры', dat: 'Вере', acc: 'Веру', ins: 'Верой', pre: 'Вере' } };
+  var EMP = VERA;
+  // Portraits by persona id; another persona shows its own picture from the dashboard.
+  var AVATARS = { vera: DEFAULT_AVATAR, emre: BRAND + 'emre_avatar.webp' };
+  function employeeAvatar() {
+    var u = EMP.avatar_url || '';
+    return AVATARS[EMP.persona_id] || (/^https?:\/\//.test(u) ? u : u.charAt(0) === '/' ? 'https://my.altaiweb.online' + u : '');
+  }
+  function fill(v) {
+    if (typeof v === 'function') return function () { return fill(v.apply(null, arguments)); };
+    if (Array.isArray(v)) return v.map(fill);
+    if (v && typeof v === 'object') { var o = {}; Object.keys(v).forEach(function (k) { o[k] = fill(v[k]); }); return o; }
+    var nom = (EMP.names || {})[LANG] || (LANG === 'ru' ? EMP.name : EMP.customer_name) || EMP.name || VERA.names[LANG];
+    var forms = (LANG === 'ru' && EMP.name_forms) || {};
+    return String(v).replace(/\{g:([^{}|]*)\|([^{}]*)\}/g, EMP.gender === 'm' ? '$2' : '$1')
+      .replace(/\{emp(?:_(gen|dat|acc|ins|pre))?\}/g, function (_m, c) { return (c && forms[c]) || nom; });
+  }
   function setLang(lang) {
-    LANG = !lang || lang === 'ru' ? 'ru' : 'en';
-    T = TEXT[LANG];
+    lang = String(lang || 'ru').slice(0, 2).toLowerCase();
+    LANG = TEXT[lang] ? lang : 'en';
+    T = fill(TEXT[LANG]);
     document.documentElement.lang = LANG;
+    document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
   }
   function bossIntro() { return '<div class="dp-day">' + T.today + '</div><div class="dp-boss-note">' + T.bossIntro + '</div>'; }
   var ICON_SEND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>';
@@ -123,8 +228,8 @@
   // Only if it is missing, fall back to a rough client-side guess (guessCard).
   function escalationCard(userText, history, reply, e) {
     e = e || {};
-    if (LANG === 'en') return englishCard(userText, e);
     var p = String(e.alert_preview || '').trim();
+    if (LANG !== 'ru') return localCard(userText, e, p);
     if (p) {
       return p.replace(/(👤 Клиент:\s*)demo_[a-z0-9_.]+/i, '$1имя не указано')
         .replace(/\s*\(demo_[a-z0-9_.]+\)/gi, '')
@@ -133,15 +238,22 @@
     return guessCard(userText, history, reply, e.reason);
   }
 
-  // The English card. The core writes `alert_preview` with Russian labels (#602), so this one is built from the client's
-  // name in it and from `reason`, which Vera writes in the demo's language; a Russian reason gives way to the message.
-  function englishCard(userText, e) {
-    var m = String(e.alert_preview || '').match(/👤 Клиент:\s*([^\n]+)/);
+  // The card of a demo in another language. The core writes it in the demo's language (#696): only the demo's own ids are
+  // cleaned up. An older core wrote Russian labels: then the card is built from the client's name in it and `reason`; a
+  // Russian reason gives way to the message.
+  function localCard(userText, e, p) {
+    var cyr = /[А-Яа-яЁё]/;
+    if (p && !/👤 Клиент:/.test(p) && (!cyr.test(p) || cyr.test(userText))) {
+      return p.replace(/(👤[^:\n]*:\s*)demo_[a-z0-9_.]+/i, '$1' + T.noName)
+        .replace(/\s*\(demo_[a-z0-9_.]+\)/gi, '')
+        .replace(/(📱[^:\n]*:\s*)landing_demo\b/, '$1' + T.siteWidget);
+    }
+    var m = p.match(/👤 Клиент:\s*([^\n]+)/);
     var name = m ? m[1].replace(/\s*\(?\bdemo_[a-z0-9_.]+\)?/gi, '').trim() : '';
-    if (/[А-Яа-яЁё]/.test(name) && !/[А-Яа-яЁё]/.test(userText)) name = '';
+    if (cyr.test(name) && !cyr.test(userText)) name = '';
     var reason = String(e.reason || '').trim();
-    if (!reason || /[А-Яа-яЁё]/.test(reason)) reason = 'Customer’s message: “' + userText.trim() + '”';
-    return '🙋 Chat handed over to you\n\n👤 Customer: ' + (name || 'name not given') + '\n📱 Channel: Website widget\n\n' + reason;
+    if (!reason || cyr.test(reason)) reason = T.card.message + '“' + userText.trim() + '”';
+    return T.card.title + '\n\n' + T.card.customer + (name || T.noName) + '\n' + T.card.channel + T.siteWidget + '\n\n' + reason;
   }
 
   function guessCard(userText, history, reply, reason) {
@@ -189,7 +301,7 @@
 
   async function init(root) {
     var langParam = new URLSearchParams(location.search).get('lang');
-    setLang(langParam);
+    setLang(langParam || navigator.language);  // until the demo's own language is known
     var tid = window.DEMO_TENANT || new URLSearchParams(location.search).get('t');
     if (!tid || !/^[a-z0-9_-]{1,64}$/.test(tid)) {
       root.innerHTML = '<div class="dp-err">' + esc(T.noTenant) + '</div>';
@@ -199,6 +311,7 @@
     var boss = null;  // boss-mode chat, created once /demo/config says boss_mode: true
     var cfg, lg;
     try { cfg = await chat.getConfig(); } catch (e) { root.innerHTML = '<div class="dp-err">' + esc(e.message) + '</div>'; return; }
+    if (cfg.employee && cfg.employee.persona_id) EMP = cfg.employee;
     setLang(langParam || cfg.language);
     chat.setLang(LANG);
     var bossEnabled = cfg.boss_mode === true;
@@ -211,7 +324,7 @@
     var hover = (!ov.accent && !cfg.accent_color && lg.hover) || darken(accent, 0.82);
     var rgb = hexToRgb(accent);
     var ring = rgb ? 'rgba(' + rgb.join(',') + ',.35)' : 'rgba(245,158,11,.35)';
-    var avatar = asset(cfg.avatar_url) || asset(lg.avatar) || DEFAULT_AVATAR;
+    var avatar = asset(cfg.avatar_url) || asset(lg.avatar) || employeeAvatar();
     var photo = asset(ov.photo_url) || asset(lg.photo);
     var footerLogo = asset(lg.footer_logo) || asset(cfg.logo_url);
     var hero = ov.hero_description || cfg.hero_description || lg.hero_description || T.hero;
@@ -249,7 +362,7 @@
           (photo ? '<div class="dp-photo"><img src="' + esc(photo) + '" alt="' + T.vera + ', ' + esc(T.roleAt(role, ofName)) + '"></div>' : '') +
         '</div><div class="dp-info-desktop">' + info + '</div></section>' +
         '<section class="dp-chat" aria-label="' + T.chatLabel + '">' +
-          '<div class="dp-head"><div class="dp-who"><div class="dp-ava"><img src="' + esc(avatar) + '" alt="' + T.vera + '"><i></i></div>' +
+          '<div class="dp-head"><div class="dp-who"><div class="dp-ava">' + (avatar ? '<img src="' + esc(avatar) + '" alt="' + T.vera + '">' : '') + '<i></i></div>' +
             '<div class="dp-name"><b>' + T.vera + '</b><small><span class="dp-sub-c">' + esc(T.roleAt(role, ofName)) + ' · </span><span class="dp-sub-b" hidden>' + T.bossSub + ' · </span><span class="dp-status">' + T.online + '</span></small></div></div>' +
             '<button type="button" class="dp-reset" title="' + T.resetTitle + '" aria-label="' + T.resetLabel + '">' + ICON_RESET + '<span>' + T.reset + '</span></button></div>' +
           (bossEnabled ? '<button type="button" class="dp-mode" hidden></button>' : '') +
@@ -270,7 +383,7 @@
     var subC = root.querySelector('.dp-sub-c'), subB = root.querySelector('.dp-sub-b');
     var mode = 'customer', voice = null, bossShown = false, bossTimer = null, drafts = { customer: '', boss: '' };
 
-    function bubble(inner, extra) { return '<div class="dp-bubble">' + inner + (extra || '') + '<div class="dp-time">' + time() + '</div></div>'; }
+    function bubble(inner, extra) { return '<div class="dp-bubble" dir="auto">' + inner + (extra || '') + '<div class="dp-time">' + time() + '</div></div>'; }
 
     // One view per chat: its own stream, typing indicator and last rows. Customer replies may carry escalation cards;
     // boss replies are plain Vera bubbles.
@@ -280,7 +393,7 @@
       function row(kind, html) {
         var d = document.createElement('div');
         d.className = 'dp-row ' + kind;
-        d.innerHTML = (kind !== 'user' ? '<img src="' + esc(avatar) + '" alt="">' : '') + html;
+        d.innerHTML = (kind !== 'user' && avatar ? '<img src="' + esc(avatar) + '" alt="">' : '') + html;
         st.appendChild(d);
         scroll();
         return d;

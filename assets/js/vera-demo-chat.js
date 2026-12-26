@@ -8,7 +8,7 @@
  * API base: prod by default; `?api=stage` / `?api=local` in the page URL (or options.env) switches to stage / http://localhost:8000.
  * options.endpoint (default '/api/v1/demo/chat') is the path send() posts to; options.storageKey overrides the session key.
  * Errors thrown by send() carry `.status` (429 = rate limit / queue busy) and a `.message` in the
- * chat's language: options.lang or chat.setLang('ru' | 'en'), default 'ru'.
+ * chat's language: options.lang or chat.setLang('ru' | 'en' | 'tr' | 'ar'), default 'ru'.
  * VeraDemoChat.mount(el, opts) renders a ready-made chat UI; custom layouts use the hooks
  * (onUser / onTyping / onReply / onError) or call send() themselves and use VeraDemoChat.formatText().
  *
@@ -50,7 +50,8 @@ function altaiRefCode() {
       micDenied: 'Нет доступа к микрофону. Разрешите его в настройках браузера или напишите текстом.',
       micMissing: 'Микрофон не найден. Напишите текстом.',
       micFailed: 'Не удалось включить запись. Напишите текстом.',
-      handedOver: '⏸️ Диалог передан менеджеру: дальше отвечает он. В этом демо можно продолжать.'
+      handedOver: '⏸️ Диалог передан менеджеру: дальше отвечает он. В этом демо можно продолжать.',
+      ask: 'Задайте вопрос…', send: 'Отправить', youSaid: 'Вы сказали: «{text}»', error: 'Ошибка'
     },
     en: {
       notFound: 'This demo was not found or is switched off.',
@@ -66,7 +67,42 @@ function altaiRefCode() {
       micDenied: 'No access to the microphone. Allow it in the browser settings or type your message.',
       micMissing: 'No microphone found. Please type your message.',
       micFailed: 'Could not start recording. Please type your message.',
-      handedOver: '⏸️ The chat has been handed over to a manager, who answers from here. In this demo you can keep writing.'
+      handedOver: '⏸️ The chat has been handed over to a manager, who answers from here. In this demo you can keep writing.',
+      ask: 'Ask a question…', send: 'Send', youSaid: 'You said: “{text}”', error: 'Error'
+    },
+    tr: {
+      notFound: 'Bu demo bulunamadı veya kapatıldı.',
+      configFailed: 'Demo ayarları yüklenemedi.',
+      busy: 'Demo şu anda yoğun veya çok hızlı yazıyorsunuz. Lütfen bir dakika bekleyin.',
+      serverError: 'Sunucu hatası',
+      voiceUnreadable: 'Kayıt okunamadı. Tekrar deneyin veya mesajınızı yazın.',
+      voiceTooBig: 'Kayıt çok büyük. Daha kısa bir mesaj kaydedin veya mesajınızı yazın.',
+      voiceLimit: 'Çok fazla sesli mesaj gönderildi. Biraz bekleyin veya mesajınızı yazın.',
+      play: 'Oynat', pause: 'Duraklat',
+      record: 'Sesli mesaj kaydet', cancel: 'İptal', sendVoice: 'Sesli mesajı gönder',
+      tooShort: 'Mesaj çok kısa. Lütfen yeniden kaydedin.',
+      micDenied: 'Mikrofona erişim yok. Tarayıcı ayarlarından izin verin veya mesajınızı yazın.',
+      micMissing: 'Mikrofon bulunamadı. Lütfen mesajınızı yazın.',
+      micFailed: 'Kayıt başlatılamadı. Lütfen mesajınızı yazın.',
+      handedOver: '⏸️ Sohbet bir yöneticiye devredildi, bundan sonra o yanıtlar. Bu demoda yazmaya devam edebilirsiniz.',
+      ask: 'Bir soru sorun…', send: 'Gönder', youSaid: 'Söylediğiniz: “{text}”', error: 'Hata'
+    },
+    ar: {
+      notFound: 'لم يُعثر على هذه النسخة التجريبية أو أنها متوقفة.',
+      configFailed: 'تعذّر تحميل إعدادات النسخة التجريبية.',
+      busy: 'الخدمة مشغولة أو أنك تكتب بسرعة كبيرة. يُرجى الانتظار دقيقة.',
+      serverError: 'خطأ في الخادم',
+      voiceUnreadable: 'تعذّرت قراءة التسجيل. حاول مرة أخرى أو اكتب رسالتك.',
+      voiceTooBig: 'التسجيل كبير جدًا. سجّل رسالة أقصر أو اكتب رسالتك.',
+      voiceLimit: 'رسائل صوتية كثيرة. انتظر قليلًا أو اكتب رسالتك.',
+      play: 'تشغيل', pause: 'إيقاف مؤقت',
+      record: 'تسجيل رسالة صوتية', cancel: 'إلغاء', sendVoice: 'إرسال الرسالة الصوتية',
+      tooShort: 'الرسالة قصيرة جدًا. يُرجى التسجيل مرة أخرى.',
+      micDenied: 'لا يمكن الوصول إلى الميكروفون. اسمح به في إعدادات المتصفح أو اكتب رسالتك.',
+      micMissing: 'لم يُعثر على ميكروفون. يُرجى كتابة رسالتك.',
+      micFailed: 'تعذّر بدء التسجيل. يُرجى كتابة رسالتك.',
+      handedOver: '⏸️ حُوّلت المحادثة إلى مدير وسيتولى الرد من الآن. في هذه النسخة التجريبية يمكنك متابعة الكتابة.',
+      ask: 'اطرح سؤالًا…', send: 'إرسال', youSaid: 'قلتَ: «{text}»', error: 'خطأ'
     }
   };
   function textFor(lang) { return TEXT[lang] || TEXT.ru; }
@@ -524,7 +560,7 @@ function altaiRefCode() {
       '<div class="vdc-suggest"></div>' +
       '<form class="vdc-form"><input class="vdc-input" type="text" autocomplete="off" maxlength="' +
       (cfg.max_message_length || 4000) + '" placeholder="' +
-      escapeHtml(cfg.placeholder_text || 'Задайте вопрос…') + '"><button class="vdc-send" type="submit">Отправить</button></form>';
+      escapeHtml(cfg.placeholder_text || chat.text.ask) + '"><button class="vdc-send" type="submit">' + chat.text.send + '</button></form>';
     var lastUserEl = null, lastReplyEl = null;
 
     var box = el.querySelector('.vdc-messages');
@@ -566,11 +602,11 @@ function altaiRefCode() {
       if (!host) return;
       var d = document.createElement('div');
       d.className = 'vdc-transcript';
-      d.textContent = 'Вы сказали: «' + t + '»';
+      d.textContent = chat.text.youSaid.replace('{text}', function () { return t; });
       host.appendChild(d);
       box.scrollTop = box.scrollHeight;
     };
-    chat.hooks.onError = function (e) { add('ai vdc-error', escapeHtml(e.message || 'Ошибка')); };
+    chat.hooks.onError = function (e) { add('ai vdc-error', escapeHtml(e.message || chat.text.error)); };
 
     add('ai', '<b class="vdc-who">' + escapeHtml(who) + '</b>' + formatText(cfg.welcome_message || ''));
 
