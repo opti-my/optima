@@ -370,7 +370,7 @@
       constructor() {
         this.tenantId = "altai_optima";
         // persistSession:false -> every page load starts a new chat (as before)
-        this.chat = new VeraDemoChat({ tenantId: this.tenantId, persistSession: false });
+        this.chat = new VeraDemoChat({ tenantId: this.tenantId, persistSession: false, lang: isEn ? 'en' : 'ru' });
         this.config = null;
         this.isSending = false;
       }
@@ -409,9 +409,9 @@
     const demoChatClient = new DemoChatClient();
 
     // Shown when the chat gave no answer: names a person to write to, in the page's language.
-    const CHAT_CONTACT = document.documentElement.lang === 'en'
-      ? { none: 'Thank you for reaching out! We could not answer just now.', write: 'Write to us on Telegram: [@altaioptima](https://t.me/altaioptima)' }
-      : { none: 'Спасибо за обращение! Сейчас не получилось ответить.', write: 'Напишите нам в Telegram: [@altaioptima](https://t.me/altaioptima)' };
+    const CHAT_NO_ANSWER = isEn
+      ? 'We could not answer just now. Write to us on Telegram: [@altaioptima](https://t.me/altaioptima)'
+      : 'Сейчас не получилось ответить. Напишите нам в Telegram: [@altaioptima](https://t.me/altaioptima)';
 
     function formatAiResponse(text) {
       if (!text) return '';
@@ -639,7 +639,7 @@
         const typingEl = document.getElementById('chatTypingIndicator');
         if (typingEl) typingEl.remove();
 
-        const responseText = data.assistant_response || data.response || `${CHAT_CONTACT.none} ${CHAT_CONTACT.write}`;
+        const responseText = data.assistant_response || data.response || CHAT_NO_ANSWER;
         const formattedText = formatAiResponse(responseText);
 
         const aiTimeStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
@@ -656,29 +656,11 @@
         const typingEl = document.getElementById('chatTypingIndicator');
         if (typingEl) typingEl.remove();
 
-        // Психологический фоллбэк: если бэкенд офлайн, отвечаем по стандартам продаж
-        const lower = text.toLowerCase().trim();
-        let fallbackReply = '';
-
-        if (document.documentElement.lang === 'en') {
-          fallbackReply = CHAT_CONTACT.none;
-        } else if (lower.includes('третий день') || lower.includes('долго') || lower.includes('претензи') || lower.includes('издевательств')) {
-          fallbackReply = 'Искренне приношу извинения за задержку - понимаю ваше возмущение, ожидание действительно недопустимо. Давайте сразу исправим ситуацию: по какому заказу или вопросу ждёте информацию? Я найду данные прямо сейчас и всё решу.';
-        } else if (lower.includes('дешевле') || lower.includes('скидк') || lower.includes('торг')) {
-          fallbackReply = 'Понимаю ваше желание сэкономить - бюджет всегда важен. Но давайте сравним условия: мы закладываем полное сопровождение, прозрачные регламенты и отсутствие скрытых переплат. Подскажите, что именно предложили конкуренты? Посмотрим, в чём разница.';
-        } else if (lower === 'цена' || lower.includes('стоимость')) {
-          fallbackReply = 'Здравствуйте! Подскажу точную стоимость. Чтобы назвать цифру именно под вашу задачу: для какого объёма заявок подбираете решение? Назовите 1-2 детали, и я сразу пришлю точный расчёт с вариантами.';
-        } else if (lower.includes('подумать') || lower.includes('сомнен')) {
-          fallbackReply = 'Конечно, спешка здесь ни к чему. А над чем именно хотите подумать - есть сомнения по функционалу, срокам или стоимости? Если удобно, пришлю краткую выжимку по пунктам, чтобы было проще сравнить.';
-        } else {
-          fallbackReply = 'Здравствуйте! Я ИИ-продавец Altai Optima. Отвечаю за 40 секунд, квалифицирую лиды и передаю готовые заявки в CRM. Какой сценарий работы вашего бизнеса хотите протестировать?';
-        }
-
         const aiTimeStr = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
         const aiMsg = {
           sender: 'ai',
           author: cfg.assistantName || 'Altai Optima',
-          text: formatAiResponse(`${fallbackReply}\n\n${CHAT_CONTACT.write}`),
+          text: formatAiResponse(err && err.status === 429 ? err.message : CHAT_NO_ANSWER),
           time: aiTimeStr
         };
         channelMessages[currentKey].push(aiMsg);
@@ -3825,7 +3807,7 @@
       const typingEl = document.getElementById(typingId);
       if (typingEl) typingEl.remove();
 
-      const reply = data.assistant_response || "Спасибо за вопрос! С удовольствием помогу подобрать модель под ваши параметры.";
+      const reply = data.assistant_response || CHAT_NO_ANSWER;
       const aiBubble = `
         <div class="flex justify-start items-end gap-1.5 animate-fade-in">
           <div class="bg-white text-slate-900 p-2.5 rounded-2xl rounded-tl-xs max-w-[88%] shadow-xs border border-slate-200/50">
@@ -3843,7 +3825,7 @@
         <div class="flex justify-start items-end gap-1.5 animate-fade-in">
           <div class="bg-white text-slate-900 p-2.5 rounded-2xl rounded-tl-xs max-w-[88%] shadow-xs border border-slate-200/50">
             <div class="text-[9.5px] font-bold text-[#075e54] mb-0.5">Вера · Tallora</div>
-            <p class="leading-relaxed font-normal text-[11px] text-slate-800">${formatTalloraMessage("Мы производим женскую обувь нестандартных размеров с 36 по 44 на длину стопы 23-29,5 см. Подскажите, какую модель вам подсказать?")}</p>
+            <p class="leading-relaxed font-normal text-[11px] text-slate-800">${formatTalloraMessage(CHAT_NO_ANSWER)}</p>
             <div class="text-[8.5px] text-slate-400 text-right mt-0.5 font-sans">${time}</div>
           </div>
         </div>`;

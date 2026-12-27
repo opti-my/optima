@@ -3234,22 +3234,7 @@ document.querySelectorAll('#tfBox .tf-tab').forEach(function(b){b.addEventListen
       const typingEl = document.getElementById('partnerTypingIndicator');
       if (typingEl) typingEl.remove();
 
-      // Фоллбэк с умной логикой продаж, если сеть недоступна
-      if (!replyText) {
-        const lower = text.toLowerCase();
-        if (lower.includes('партнер') || lower.includes('заработ') || lower.includes('процент') || lower.includes('доход')) {
-          replyText = 'В партнерской программе Altai Optima вы получаете до 11 700 ₽ за каждый запуск клиента на «Бизнесе» (до 26 700 ₽ на «Империи») и 20% с каждой ежемесячной абонентской платы. При этом все технические настройки, интеграции и обучение Веры мы берем на себя.';
-        } else if (lower.includes('скидк') || lower.includes('дешев') || lower.includes('дорого')) {
-          replyText = 'Прекрасно понимаю вопрос бюджета. Но давайте сопоставим: один штатный менеджер обходится компании от 80 000 ₽ в месяц и пропускает ночные лиды. Вера стоит от 25 000 ₽, отвечает за 2 секунды 24/7 и окупается за первые 2 недели.';
-        } else if (lower.includes('стоим') || lower.includes('цен') || lower.includes('тариф')) {
-          replyText = 'Стоимость запуска зависит от тарифа - от 25 000 ₽ («Старт») до 89 000 ₽ («Империя»), включая первый месяц. Ежемесячные тарифы начинаются от 25 000 ₽ за 5 000 сообщений в месяц до 89 000 ₽ за 60 000 сообщений. Перед запуском соберём демо Веры на вашем бизнесе.';
-        } else if (lower.includes('crm') || lower.includes('1с') || lower.includes('интеграц') || lower.includes('амо') || lower.includes('битрикс')) {
-          replyText = 'Вера бесшовно интегрируется с amoCRM, Битрикс24, 1С, МойСклад и Google Таблицами. Автоматически создает сделку, квалифицирует лид, проставляет теги и ставит задачу менеджеру.';
-        } else {
-          replyText = 'Вера отвечает клиентам за 2 секунды, помнит контекст диалога и стандарты компании, уверенно снимает возражения и доводит клиента до целевого действия в CRM. Готовы собрать демо Веры на вашем бизнесе!';
-        }
-        replyText += '\n\nНапишите нам в Telegram: [@altaioptima](https://t.me/altaioptima)';
-      }
+      if (!replyText) replyText = 'Сейчас не получилось ответить. Напишите нам в Telegram: [@altaioptima](https://t.me/altaioptima)';
 
       // Выводим ответ Веры
       const replyTime = getPartnerTimeStr();

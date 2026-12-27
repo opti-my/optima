@@ -5,7 +5,7 @@ Unused files (stray site copies, old logo/avatar/font variants, one-off docs) we
 
 ## Demo stands
 - Escalation in a demo: Vera writes nothing and `/demo/chat` returns a system note with `technical: true` (core #142). `vera-demo-chat.js` shows it as a grey line, `demo-page.js` as the escalation card. `ai-sales-widget.js`, `main.js` and `partner.html` show the note as a normal bubble.
-- No answer in our own chat (empty reply or failed request, root #713): every place names Telegram @altaioptima: `fallback` option of `VeraDemoChat.mount` (index), `CHAT_CONTACT` in `main.js`, `defaultResponse`/`contact` in `ai-sales-widget.js`, the canned texts in `partner.html`. Other demos mount without `fallback` and stay as they were.
+- No answer in our own chat (empty reply or failed request, root #713): every place names Telegram @altaioptima: `fallback` option of `VeraDemoChat.mount` (index), `CHAT_NO_ANSWER` in `main.js`, `defaultResponse`/`contact` in `ai-sales-widget.js`, `replyText` in `partner.html`. No ready-made sales text stands in for Vera's reply (David, 2026-12-26). Other demos mount without `fallback` and stay as they were.
 - `assets/js/vera-demo-chat.js` (+ `assets/css/vera-demo-chat.css`): **the one chat client** (`VeraDemoChat`). Reads
   `GET /api/v1/demo/config`, talks to `POST /api/v1/demo/chat`. `?api=stage` switches to the stage API. Hooks
   (`onUser/onTyping/onReply/onError`) for custom layouts; `VeraDemoChat.mount(el, {tenantId})` renders a default UI.
