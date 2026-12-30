@@ -46,6 +46,13 @@ WHERE slug = 'company_context' AND tenant_id = 'foreignpay'
 - Forms post to core's public endpoints without credentials: trial forms (index `trialForm`, tariff constructor `cfgTrialForm` in `main.js`, `en.html`) -> `POST /api/v1/public/leads` (`kind: client_trial`); `partner.html` `#form-apply` -> `POST /api/v1/public/partner-signup`, then redirect to `<portal>/login?handoff=<token>`. Every form carries the hidden honeypot input `website`. On failure the trial forms show an error and keep the Telegram link; they never fake success.
 - The old `api/lead.js` / `api/lead.php` are gone (they were dead on GitHub Pages). **Do not push optima `main` before prod core has these two endpoints**, or the forms break on the live site.
 
+## Marketers' page (`vera/`, opti-my/ALTAI#802)
+- `vera/index.html` = https://optima.altaiweb.online/vera/, the public page with Vera's technical details, terms and statistics. It is
+  reached by its link only: no menu item, no `sitemap.xml` entry, `noindex`.
+- The text of `<main>` equals `general/strategy/marketers-page.ru.md` in the root repo, word for word: change both together.
+  Every publication needs David's OK to the exact text. Set the date in «Страница обновлена» to the day of publishing.
+- Tables with three or more columns become cards on a phone: each `td` carries its column name in `data-h`.
+
 ## Rules
 - Never put an API key, admin key or tenant credentials in this repo.
 - Demo tenants only: anything that needs a live tenant, `promote`, `source_tenant_id` goes through David.
